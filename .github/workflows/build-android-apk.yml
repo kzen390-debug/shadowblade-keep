@@ -5,6 +5,9 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -24,6 +27,16 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
+      - name: Hydrate www/ and resources/ from Release v1.1.0 bundle if missing
+        run: |
+          if [ ! -f "www/index.html" ]; then
+            echo "Downloading shadowblade-keep-apk-starter.zip from Release v1.1.0..."
+            curl -fsSL -o starter.zip "https://github.com/${{ github.repository }}/releases/download/v1.1.0/shadowblade-keep-apk-starter.zip"
+            unzip -o starter.zip "www/*" "resources/*"
+            rm -f starter.zip
+          fi
+          ls -la www/
+
       - name: Install dependencies
         run: npm install
 
@@ -34,7 +47,7 @@ jobs:
           fi
           npx cap sync android
 
-      - name: Generate Android app icons (if resources/icon.png exists)
+      - name: Generate Android app icons
         run: |
           if [ -f "resources/icon.png" ]; then
             npx capacitor-assets generate --android
@@ -45,12 +58,19 @@ jobs:
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../shadowblade-keep-v1.1.0-debug.apk
 
       - name: Upload Debug APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: shadowblade-keep-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: shadowblade-keep-v1.1.0-debug-apk
+          path: shadowblade-keep-v1.1.0-debug.apk
+
+      - name: Attach Debug APK to GitHub Release v1.1.0
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload v1.1.0 shadowblade-keep-v1.1.0-debug.apk --clobber --repo "${{ github.repository }}"
 
       - name: Build Signed Release APK (when keystore secrets are configured)
         if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
@@ -67,10 +87,11 @@ jobs:
             -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" \
             -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
             -Pandroid.injected.signing.key.password="$KEY_PASSWORD"
+          cp app/build/outputs/apk/release/app-release.apk ../shadowblade-keep-v1.1.0-release.apk
 
-      - name: Upload Signed Release APK artifact
+      - name: Attach Signed Release APK to GitHub Release v1.1.0
         if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: shadowblade-keep-release-apk
-          path: android/app/build/outputs/apk/release/app-release.apk
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload v1.1.0 shadowblade-keep-v1.1.0-release.apk --clobber --repo "${{ github.repository }}"
