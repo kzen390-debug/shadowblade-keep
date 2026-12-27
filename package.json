@@ -1,0 +1,21 @@
+{
+  "name": "shadowblade-keep",
+  "version": "1.1.0",
+  "description": "Shadowblade Keep — 16-bit dark-fantasy pixel-art 2D action-platformer built with HTML5 Canvas and packaged for Android via Capacitor.",
+  "private": true,
+  "scripts": {
+    "android:init": "npx cap add android",
+    "android:sync": "npx cap sync android",
+    "android:assets": "npx capacitor-assets generate --android",
+    "android:debug": "npx cap sync android && cd android && ./gradlew assembleDebug",
+    "android:release": "npx cap sync android && cd android && ./gradlew assembleRelease"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^6.2.0"
+  }
+}
