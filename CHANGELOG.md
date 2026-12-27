@@ -1,16 +1,28 @@
 # Changelog
 
-## [v1.0.0] — 2026-12-28
+All notable changes to **Shadowblade Keep** are documented in this file.
+
+## [1.1.0] - 2026-12-27
 
 ### Added
-- **3-Chapter Story Campaign**: Chapter I (Outer Battlements), Chapter II (Lantern Cloister), and Chapter III (Throne Hall of Lord Vaelor) with pixel-art portrait dialogue cutscenes (`Kael`, `Sera`, `Lord Vaelor`) and **Endless Keep Mode** unlock upon completion.
-- **2-Phase Boss Fight (Lord Vaelor, Dark Warden)**: Phase I Armored March & telegraphed Crimson Cleave; Phase II Rift Awakened (<50% HP) with Crimson Rift Orb Fans and faster lunge cleaves.
-- **Complete 8-Sheet Custom Pixel-Art Asset Pack**: Hero Knight 4x4, Enemies & Magic FX 4x4, Dark Warden Boss 4x4, Tileset & Pickups 4x4, Symmetrical Gothic Stone Rune Bridge, 3x3 Pixel-Art Arcade Controller & HUD Icons, 2x2 Dialogue Portraits & Title Crest, and 2 16:9 Backdrops (Moonlit Castle Keep & Cursed Rift Throne Hall).
-- **Synthesized Gothic Chiptune Audio**: Web Audio API D-minor arpeggio BGM (shifts to intense boss theme during Lord Vaelor's fight) + retro combat SFX with independent BGM/SFX toggles.
-- **Built-in Multi-Sheet Asset Studio**: Inspect all 8 asset sheets with grid overlays, live FPS animation preview, X-flip, and one-click PNG/JPG export.
+- **Enemy Pack #2 (`enemies2_spritesheet_clean.png`)**:
+  - **Skeleton Archer** — ranged enemy firing deflectable Bone Arrows.
+  - **Stone Gargoyle** — airborne predator performing telegraphed diagonal swoop dives.
+  - **Phantom Reaper** — gliding wraith with high-speed scythe pursuit.
+- **Traps, Shrines & Interactive Dungeon Props (`traps_shrines_spritesheet_clean.png`)**:
+  - **Retractable Iron Floor Spikes** — rhythmic dormant/telegraph/active hazard cycle with tight AABB hitboxes.
+  - **Checkpoint Rune Shrines** — ignite on contact to restore +1 HP and award +100 score.
+  - **Destructible Supply Crates** — slash to break open health potions or gems.
+  - **Explosive Rift Barrels** — slash to trigger a 145px AoE Rift Blast damaging nearby enemies and Lord Vaelor.
+- **Android APK Packaging Pipeline**:
+  - Added `package.json`, `capacitor.config.json`, 1024x1024 launcher icon (`resources/icon.png`), and `.github/workflows/build-android-apk.yml` for automated cloud Debug and Signed Release `.apk` builds via CapacitorJS + GitHub Actions.
+- **Asset Studio (11 Sheets)**: Expanded inspector and downloadable asset browser to 11 sheets (24 exported files).
 
-### Fixed
-- **Precision AABB Collision Engine**: Separated tight player torso hurtbox (`28x58`) from generous cyan sword slash hitbox (`98x84`), aligned one-way floating platform landing flush with stone walkways, added `S`/`ArrowDown` platform drop-through, and added crimson ground telegraph before boss cleaves.
-- **Floating Platform Geometry**: Replaced stretched modular platform tiles with a symmetrical 440x113 gothic stone rune bridge rendered at exact natural aspect ratio.
-- **Mobile Arcade Controller**: Replaced placeholder CSS buttons with custom riveted pixel-art medallion buttons and eliminated mobile horizontal overflow.
-- **Hero Run Cycle**: Locked the silver sword steadily in Kael's front hand across all 4 run frames with uniform horizontal alignment and passing-frame bounce.
+### Improved
+- **60 Hz Fixed-Timestep Physics Accumulator**: Deterministic physics across 60Hz/90Hz/120Hz displays with `dt` clamping.
+- **Mobile Background Lifecycle**: Automatic pause and high-score persistence on tab/app backgrounding to prevent battery drain and state loss.
+
+## [1.0.0] - 2026-12-27
+
+### Added
+- Initial playable 3-chapter story campaign with 2-phase Lord Vaelor boss battle, Endless Mode, tight AABB collision, platform drop-through, custom 16-bit pixel-art sprite sheets, Web Audio gothic chiptune BGM/SFX, and mobile arcade touch controls.
