@@ -1,0 +1,14 @@
+{
+  "game": "Shadowblade Keep",
+  "version": "1.0.0",
+  "assets": [
+    { "id": "hero", "file": "assets/knight_spritesheet_clean.png", "grid": "4x4", "cell": "160x160", "rows": ["IDLE", "RUN", "JUMP", "SLASH"] },
+    { "id": "enemies", "file": "assets/enemies_spritesheet_clean.png", "grid": "4x4", "cell": "160x160", "rows": ["SHADOW_SLIME", "ARMORED_SLIME", "VOID_WISP", "ORB_AND_BURST_FX"] },
+    { "id": "boss", "file": "assets/boss_spritesheet_clean.png", "grid": "4x4", "cell": "160x160", "rows": ["IDLE", "MARCH", "CRIMSON_CLEAVE", "STAGGER_DEFEAT"] },
+    { "id": "tiles", "file": "assets/tileset_spritesheet_clean.png", "grid": "4x4", "cell": "160x160", "rows": ["FLOOR_BRICKS", "MODULAR_STONE", "TORCHES_BANNERS_PILLARS", "GEMS_POTION_CHEST"] },
+    { "id": "platform", "file": "assets/floating_platform_clean.png", "size": "440x113", "type": "symmetrical_bridge" },
+    { "id": "ui", "file": "assets/ui_controls_sheet_clean.png", "grid": "3x3", "cell": "160x160", "rows": ["LEFT_RIGHT_DASH", "JUMP_SLASH_PAUSE", "HEARTS_CROWN"] },
+    { "id": "portraits", "files": ["assets/portrait_kael.png", "assets/portrait_vaelor.png", "assets/portrait_sera.png", "assets/crest_emblem.png"], "size": "128x128" },
+    { "id": "backdrops", "files": ["assets/castle_bg_clean.jpg", "assets/throne_bg_clean.jpg"], "size": "960x540" }
+  ]
+}
