@@ -1,14 +1,80 @@
 {
   "game": "Shadowblade Keep",
-  "version": "1.0.0",
+  "version": "1.1.0",
+  "total_generated_sheets": 11,
+  "total_exported_files": 24,
   "assets": [
-    { "id": "hero", "file": "assets/knight_spritesheet_clean.png", "grid": "4x4", "cell": "160x160", "rows": ["IDLE", "RUN", "JUMP", "SLASH"] },
-    { "id": "enemies", "file": "assets/enemies_spritesheet_clean.png", "grid": "4x4", "cell": "160x160", "rows": ["SHADOW_SLIME", "ARMORED_SLIME", "VOID_WISP", "ORB_AND_BURST_FX"] },
-    { "id": "boss", "file": "assets/boss_spritesheet_clean.png", "grid": "4x4", "cell": "160x160", "rows": ["IDLE", "MARCH", "CRIMSON_CLEAVE", "STAGGER_DEFEAT"] },
-    { "id": "tiles", "file": "assets/tileset_spritesheet_clean.png", "grid": "4x4", "cell": "160x160", "rows": ["FLOOR_BRICKS", "MODULAR_STONE", "TORCHES_BANNERS_PILLARS", "GEMS_POTION_CHEST"] },
-    { "id": "platform", "file": "assets/floating_platform_clean.png", "size": "440x113", "type": "symmetrical_bridge" },
-    { "id": "ui", "file": "assets/ui_controls_sheet_clean.png", "grid": "3x3", "cell": "160x160", "rows": ["LEFT_RIGHT_DASH", "JUMP_SLASH_PAUSE", "HEARTS_CROWN"] },
-    { "id": "portraits", "files": ["assets/portrait_kael.png", "assets/portrait_vaelor.png", "assets/portrait_sera.png", "assets/crest_emblem.png"], "size": "128x128" },
-    { "id": "backdrops", "files": ["assets/castle_bg_clean.jpg", "assets/throne_bg_clean.jpg"], "size": "960x540" }
+    {
+      "name": "Hero Knight (Kael)",
+      "file": "assets/knight_spritesheet_clean.png",
+      "grid": "4x4",
+      "notes": "Idle, Run (sword locked front hand), Jump/Fall, 3-step Slash + Dash"
+    },
+    {
+      "name": "Enemies & FX Pack #1",
+      "file": "assets/enemies_spritesheet_clean.png",
+      "grid": "4x4",
+      "notes": "Shadow Imp, Skeleton Knight, Bat, Hit/Slash FX"
+    },
+    {
+      "name": "Enemies Pack #2 (NEW v1.1)",
+      "file": "assets/enemies2_spritesheet_clean.png",
+      "grid": "4x4",
+      "notes": "Skeleton Archer, Stone Gargoyle, Phantom Reaper, Bone Arrow + Shadow-Fire FX"
+    },
+    {
+      "name": "Dark Warden Boss (Lord Vaelor)",
+      "file": "assets/boss_spritesheet_clean.png",
+      "grid": "4x4",
+      "notes": "2-phase boss animations"
+    },
+    {
+      "name": "Tileset & Pickups",
+      "file": "assets/tileset_spritesheet_clean.png",
+      "grid": "4x4",
+      "notes": "Stone tiles, torches, hearts, gems"
+    },
+    {
+      "name": "Traps, Shrines & Dungeon Props (NEW v1.1)",
+      "file": "assets/traps_shrines_spritesheet_clean.png",
+      "grid": "4x4",
+      "notes": "Retractable Spikes, Checkpoint Shrine, Portcullis Gate, Crate, Rift Barrel, Mana Orb, Golden Key, Sword Anvil, Chains"
+    },
+    {
+      "name": "Gothic Stone Rune Bridge Platform",
+      "file": "assets/floating_platform_clean.png",
+      "grid": "4:1",
+      "notes": "Symmetrical floating stone platform"
+    },
+    {
+      "name": "Arcade Controller & HUD Icons",
+      "file": "assets/ui_controls_sheet_clean.png",
+      "grid": "3x3",
+      "notes": "9 sliced touch controls & HUD icons"
+    },
+    {
+      "name": "Story Portraits & Crest",
+      "file": "assets/portrait_*.png",
+      "grid": "2x2",
+      "notes": "Kael, Lord Vaelor, Archivist Sera, Keep Crest"
+    },
+    {
+      "name": "Moonlit Castle Keep Backdrop",
+      "file": "assets/castle_bg_clean.jpg",
+      "grid": "16:9",
+      "notes": "Chapters 1-2 parallax backdrop"
+    },
+    {
+      "name": "Cursed Rift Throne Hall Backdrop",
+      "file": "assets/throne_bg_clean.jpg",
+      "grid": "16:9",
+      "notes": "Chapter 3 boss arena backdrop"
+    },
+    {
+      "name": "Android Launcher Icon (NEW v1.1)",
+      "file": "resources/icon.png",
+      "grid": "1024x1024",
+      "notes": "Capacitor Android adaptive icon source + assets/app_icon_512.png"
+    }
   ]
 }
