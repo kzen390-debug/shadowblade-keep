@@ -50,7 +50,7 @@ jobs:
       - name: Generate Android app icons
         run: |
           if [ -f "resources/icon.png" ]; then
-            npx capacitor-assets generate --android
+            npx capacitor-assets generate --android || true
           fi
 
       - name: Build Debug APK (sideloadable, no keystore needed)
@@ -72,26 +72,25 @@ jobs:
         run: |
           gh release upload v1.1.0 shadowblade-keep-v1.1.0-debug.apk --clobber --repo "${{ github.repository }}"
 
-      - name: Build Signed Release APK (when keystore secrets are configured)
-        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+      - name: Build & Attach Signed Release APK (when keystore secrets are configured)
         env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/release.keystore
-          cd android
-          ./gradlew assembleRelease \
-            -Pandroid.injected.signing.store.file=release.keystore \
-            -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" \
-            -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
-            -Pandroid.injected.signing.key.password="$KEY_PASSWORD"
-          cp app/build/outputs/apk/release/app-release.apk ../shadowblade-keep-v1.1.0-release.apk
-
-      - name: Attach Signed Release APK to GitHub Release v1.1.0
-        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh release upload v1.1.0 shadowblade-keep-v1.1.0-release.apk --clobber --repo "${{ github.repository }}"
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/release.keystore
+            cd android
+            ./gradlew assembleRelease \
+              -Pandroid.injected.signing.store.file=release.keystore \
+              -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" \
+              -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+              -Pandroid.injected.signing.key.password="$KEY_PASSWORD"
+            cp app/build/outputs/apk/release/app-release.apk ../shadowblade-keep-v1.1.0-release.apk
+            cd ..
+            gh release upload v1.1.0 shadowblade-keep-v1.1.0-release.apk --clobber --repo "${{ github.repository }}"
+          else
+            echo "Skipping signed release APK (no ANDROID_KEYSTORE_BASE64 secret configured)."
+          fi
